@@ -79,6 +79,7 @@ Call `get_ride_details(ride_id)` to inspect every ride's `mode_name`, `supported
 - **Go-Karts:** `num_trains = 10..16`.
 - **Mini Golf:** `num_trains = 6..8`.
 - **Transport Rides:** `num_trains = 2`, `cars_per_train = 4..6`.
+- **Queue Length <-> Throughput Coupling:** Increasing trains/vehicles directly increases safe queue capacity! Check `get_ride_details(ride_id).recommended_queue_length` and `stations[0].queue_time`: if `queue_time > 6` min, first boost throughput (`num_trains`, `liftHillSpeed`, `departure=153`), or shorten the queue on low-capacity rides (`Spiral Slide`, `Mini Golf`, `Space Rings`, `Boat Hire` -> `1–2` tiles max!).
 
 ## 5. Optimal Ticket & On-Ride Photo Pricing (`set_ride_price`)
 Check `get_ride_details(ride_id)` once ratings populate (`excitement` is in hundredths, e.g., `650` = `6.50`):
