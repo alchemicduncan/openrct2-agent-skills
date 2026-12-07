@@ -18,6 +18,9 @@ Whenever possible, **design your own unique coaster** tailored to the park's exi
 2. Call `list_available_rides(coasters_only=true)` to inspect all researched coasters and their `special_elements`, `max_height`, `min_drop_height`, `min_num_drops`, `supported_modes`, and `operating_range`.
 3. Call `get_ride_track_parts(ride_type=...)` on your chosen coaster to see EVERY supported OpenRCT2 track piece (out of all 350 `TrackElemType`s) and `recommended_macros`.
 
+**Study Iconic Pre-Builts for Realistic Inspiration (`inspect_prebuilt_track_design`):**
+Before designing a custom coaster for a ride type, call `list_prebuilt_track_designs(ride_type=...)` and **`inspect_prebuilt_track_design(design_id=...)`** on a top-rated (`650–850` excitement) classic RCT2 coaster! Study its real-world pacing (how many lift segments, drop heights, banked turn radii, airtime hills, helices, inversions, mid-course brakes, and train counts it uses) — then design your own **original** terrain-fitting layout inspired by those proportions!
+
 **SECONDARY — Option B: Occasional Pre-Built `.TD6` Designs (`list_prebuilt_track_designs` + `place_prebuilt_track_design`)**
 Use pre-built `.TD6` designs selectively (e.g. for an occasional classic flagship ride, compact specialty tracked ride, or a tight scenario-deadline sprint — not as a crutch for every coaster!):
 1. Call `list_prebuilt_track_designs(category="rollercoaster", max_intensity=850, affordable_only=true)` (checking `estimated_cost`, `affordable_now`, `affordable_with_loan` and keeping `$500+` reserve!).
@@ -85,11 +88,22 @@ Because `build_coaster` has a built-in **3D circuit auto-closer** (`auto_close: 
 - **Multi-train throughput (2–3 trains):** Whenever a coaster supports `block_brakes`, `build_coaster` automatically places `brakes` + `block_brakes` before the station, switches to **Continuous Circuit Block Sectioned (`mode=34`)**, and launches **2 trains** by default (`num_trains=2`, `block_sectioned=true`)! To run **3 trains**, include an extra mid-course `"block_brakes"` section in your `pieces` and pass `num_trains: 3`.
 - **On-ride photos (pure profit even in pay-at-gate parks!):** Include `"photo"` (after a fast drop!) whenever `"on_ride_photo"` appears in `special_elements`. Pass `photo_price: 25`–`35` (`$2.50–$3.50`) on `build_coaster`, or tune anytime via `set_ride_price(ride_id=..., price=30, is_primary_price=false)`!
 
-## 5. Physics & High-Excitement Design Rules
-- **Energy budget:** Every hill, loop, or corkscrew MUST be lower than the initial lift peak (leave ~2–3 height steps of margin so trains never stall!).
-- **Bank fast turns:** Always use `banked_turn_*_3` or `banked_turn_*_5` (or `helix_*`) after major drops so lateral G-forces stay safe and intensity stays in the sweet spot (`4.5–8.5`, never `> 10.0`!).
-- **Include 2+ drops & an on-ride photo:** Most coasters require `min_num_drops >= 2` and `min_drop_height >= 10–12m` to avoid severe excitement penalties.
-- **Test, verify, style, and theme:**
-  1. Check `get_ride_details(ride_id=...)` once ratings calculate (`excitement`, `intensity`, `num_vehicles`, `has_on_ride_photo`, `has_block_brakes`, `max_lift_hill_speed`).
-  2. Customize colors & station style (`set_ride_appearance`) so each coaster looks unique.
-  3. Immediately theme around the coaster with `decorate_ride(ride_id=..., style="themed"|"forest"|"garden")` — nearby trees & scenery directly boost coaster Excitement!
+## 5. Realistic Coaster Architecture & Maximizing Excitement (`7.00–8.50+`)
+Base your custom coasters on **real-world coaster engineering** rather than tiny flat boxes or awkward zig-zags:
+1. **Classic Real-Life Pacing Arc:**
+   - **Station (`5–6` tiles)** → short pre-lift curve/flat → **Tall Lift Hill** (`lift:7..10`, rising smoothly; even shorter if starting atop a natural hill!).
+   - **Signature First Drop** (`steep_drop:1` / `vertical_drop:1`) — optionally sweeping off a high turnaround.
+   - **High-Energy First Half:** Big elements while speed is highest — vertical loop (`loop_left`/`loop_right`), corkscrew/zero-G roll, OR sweeping 5-tile banked turnaround + large camelback airtime hills!
+   - **Mid-Course Block Brake (`block_brakes`)** at medium height: enables **3-train operation** AND trims speed smoothly so the second half never pulls extreme lateral G's!
+   - **Twisty Low-to-Ground Finale:** Airtime bunny hops (`climb:1, drop:1`), fast `photo` section, banked downward helix (`helix_right_down:1`), `s_bend_left/right` weaving close to terrain/paths/water, and gradual final brake run (`brakes`, `block_brakes`) back into the station!
+2. **Exact OpenRCT2 Excitement Maximizers (Keep Intensity `5.5–8.2`, NEVER `>= 10.0`!):**
+   - **4–8 distinct drops & tall first drop:** Huge Excitement multiplier (`min_drop_height` + drop count bonus).
+   - **Airtime camelback hills (`climb:2, drop:2` & `climb:1, drop:1`):** One of the highest Excitement-per-Intensity elements in RCT2!
+   - **Headchoppers & Park Interactions (`+0.50` to `+1.50` FREE Excitement!):** Route drops or helices **over footpaths**, **skimming over lakes/water**, **hugging natural hills**, **threading through trees**, or **crossing near another ride**!
+   - **1–4 smooth inversions** (on looping/corkscrew/twister/inverted coasters) — stop before 6+ so Intensity never hits Extreme (`10.0+`, which halves Excitement!).
+   - **Always bank fast turns** (`banked_turn_*_3/5`, `helix_*`) so lateral G's stay smooth and Nausea stays low.
+   - **Energy budget:** Every hill, loop, or corkscrew MUST be lower than the initial lift peak (leave ~2–3 height steps of margin so trains never stall!).
+   - **Test, verify, style, and theme:**
+     1. Check `get_ride_details(ride_id=...)` once ratings calculate (`excitement`, `intensity`, `nausea`, `num_vehicles`, `has_on_ride_photo`, `has_block_brakes`, `recommended_queue_length`).
+     2. Customize colors & station style (`set_ride_appearance`) and enable matching music (`list_available_music`).
+     3. Immediately theme around the coaster with `decorate_ride(ride_id=..., style="themed"|"forest"|"garden")` — nearby trees & scenery directly add up to `+0.80` Excitement!
