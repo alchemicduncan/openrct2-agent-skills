@@ -11,19 +11,19 @@ description: >-
 
 Great parks look intentional: cohesive themed zones, varied vibrant ride colors, properly sized queues (never 0-tile jams or 20-tile frustration traps), and clean path furniture.
 
-## 1. Queue Length by Ride Capacity & Throughput (CRITICAL!)
-Each queue tile holds **~4 guests**, and guests start complaining (`"I've been queuing for ages"`) once wait time exceeds **~6 minutes**. Always size queues to hold **~1.25–1.5 ride loads** (check `get_ride_details(ride_id).recommended_queue_length` and `stations[0].queue_time`!):
-- **Low-Throughput Rides (`1–2` tiles ONLY!):** Spiral Slide, Mini Golf, Space Rings, Boat Hire, Hedge Maze, Launched Freefall, Haunted House, Crooked House. Putting a 5-tile queue on a Spiral Slide or Mini Golf causes 12+ minute waits and angry guests!
-- **Medium-Throughput Flat Rides (`2–4` tiles):**
-  - 8–16 seats (Merry-Go-Round, Ferris Wheel, Twist): `2–3` tiles.
-  - 20–32 seats (Swinging Ship, Top Spin, 3D Cinema, Motion Simulator, Enterprise): `3–4` tiles.
-- **Single-Train Coasters or Long-Circuit Rides (`3–5` tiles):** Only 1 train cycling every 75–100s means an 8-tile queue traps guests for 10+ minutes!
+## 1. Queue Length by Ride Capacity & Throughput (Minimum 2–5+ Tiles!)
+**Every non-stall ride should have a real queue of at least `2–5` tiles** (never a 0-tile or cramped 1-tile doorway jam! Leave **2–4 tiles of setback** between a new ride and the main walkway so a proper queue fits cleanly!). Each queue tile holds **~4 guests**, and guests complain (`"I've been queuing for ages"`) once wait time exceeds **~6 minutes**. Check `get_ride_details(ride_id).recommended_queue_length` and `stations[0].queue_time`:
+- **Low-Throughput Rides (`2–3` tiles):** Spiral Slide, Mini Golf, Space Rings, Boat Hire, Hedge Maze, Launched Freefall, Haunted House, Crooked House.
+- **Medium-Throughput Flat Rides (`3–5` tiles):**
+  - 8–16 seats (Merry-Go-Round, Ferris Wheel, Twist): `3–4` tiles.
+  - 20–32 seats (Swinging Ship, Top Spin, 3D Cinema, Motion Simulator, Enterprise): `4–5` tiles.
+- **Single-Train Coasters or Long-Circuit Rides (`3–5` tiles):** Keeps boarding steady without 10+ minute waits!
 - **Continuous-Loading / Multi-Vehicle Rides (`4–6` tiles):** Log Flume (8+ boats), River Rapids, Car Ride, Ghost Train, Go-Karts (12+ karts), Multi-Station Transport Rides (`3–5` tiles/station).
 - **High-Throughput Multi-Train Coasters (`6–10` tiles, with Queue TVs!):**
   - 2 trains × 20–24 seats: `6–8` tiles.
   - 3 trains × 24–28 seats: `8–10` tiles.
 - **Shops, Food/Drink Stalls, Toilets, Info Kiosk, ATM, First Aid:** **0 queue** — ALWAYS place stalls directly facing a regular footpath (`build_stall` auto-faces the adjacent path!).
-- **Ride Exits:** ALWAYS use the **shortest regular footpath** back to the main walkway (never use queue tiles for exits!). If an exit path is 3+ tiles long, place a **Do Not Enter** banner at its junction with the main walkway (`place_banner(tile_x, tile_y, direction=..., no_entry=true)`) so guests never wander up the exit and get lost!
+- **Ride Exits (NEVER Strand Riders!):** ALWAYS use the **shortest regular footpath** back to the main walkway (never queue tiles!). Do **NOT** put `Do Not Enter` banners on short 1–2 tile exits; on long exits (`>= 3` tiles), ensure any `no_entry=true` banner ONLY blocks main-path guests from walking INTO the exit spur and NEVER blocks exiting riders walking OUT (verify `trapping_banners` is empty in `audit_park_hygiene()`!).
 
 **Tool workflow:**
 - Leaving `queue_length` omitted on `build_flat_ride`, `build_coaster`, `place_prebuilt_track_design`, and `build_queue_line` automatically computes the throughput-optimal queue length from actual seat capacity, train count, and ride duration (and adds Queue TVs automatically when `>= 4` tiles)!

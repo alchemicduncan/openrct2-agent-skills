@@ -33,9 +33,15 @@ Guest navigation in RCT2 follows strict local pathfinding rules. Clean path geom
    - A sloped tile placed at `(x, y, z)` with `slope_direction: d` starts at `z` on side `(d + 2) & 3` and rises to **`z + 16`** on side `d`!
    - Always verify continuity afterward with `get_path_connections(tile_x, tile_y, z)`!
 
-## 3. Zero-Clutter Hygiene & Rescuing Lost Guests
+## 3. Zero-Clutter Hygiene, Safe Do-Not-Enter Banners & Rescuing Lost Guests
+**CRITICAL BANNER SAFETY RULE (NEVER STRAND GUESTS AT RIDE EXITS!):**
+- In OpenRCT2, `place_banner(tile_x, tile_y, direction=d, no_entry=true)` blocks guests standing ON `(tile_x, tile_y)` from walking OUT in direction `d`!
+- **NEVER place a `no_entry=true` banner facing the direction exiting riders walk to reach the main path** — that traps every exiting rider inside the exit forever!
+- Do **NOT** even place `Do Not Enter` banners on short 1–2 tile ride exits (unnecessary and risky!). Only use them on long (`>= 3` tile) exclusive ride exit spurs, facing **INTO the exit spur** (blocking main-path guests from walking toward the exit booth, while exiting riders walk freely OUT!).
+- `place_banner` now automatically checks for trapped ride exits and flips/refuses any banner that would strand riders, and `audit_park_hygiene()` flags any existing `trapping_banners` (which `cleanup_stranded_paths()` removes automatically!).
+
 Run **`audit_park_hygiene()`** regularly (and ALWAYS after major builds or failed placement attempts!):
-- If `stranded_path_tiles`, `orphan_queue_tiles`, or unused `dead_end_stubs` exist -> call **`cleanup_stranded_paths(remove_dead_end_stubs=true)`** immediately!
+- If `trapping_banners`, `stranded_path_tiles`, `orphan_queue_tiles`, or unused `dead_end_stubs` exist -> call **`cleanup_stranded_paths(remove_dead_end_stubs=true)`** immediately!
 - If `double_wide_path_tiles` exist -> remove 1 corner tile (`remove_footpath`) and put a flower bed/tree/fountain there instead!
 - If `unconnected_rides` exist -> link their entrance/exit with `connect_footpath(..., connect_to_nearest_path=true)` or `build_queue_line`.
 - If `closed_empty_rides` exist -> either finish & open them or demolish unused leftovers (`demolish_ride`).
