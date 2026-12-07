@@ -15,14 +15,23 @@ On your first turn in a park, gather the baseline state:
 2. `get_map_overview` — inspect `park_entrances` and `owned_bounds`.
 3. `list_rides`, `list_available_rides`, `list_scenery_groups`, and `list_staff`.
 
-## 2. Zoned Park Layout (Never Clump or Block Existing Rides!)
-Lay out a real theme park with distinct, connected loop paths (avoid dead-end spokes that trap guests) and **clean breathing room (`buffer=1`) between attractions** so nothing is ever built in the way of another ride or main walkway:
-- **Main Street Plaza (near park entrance):** Information Kiosk (sell maps & umbrellas — essential when it rains!), 1–2 food/drink stalls, Toilets, First Aid, benches, litter bins, lamps, flowers, and a focal fountain (`decorate_ride(style="plaza")`).
-- **Family & Gentle Garden Zone:** Merry-Go-Round, Ferris Wheel, Spiral Slide, Mini Golf, Car Ride, Haunted House spaced out with gardens (`find_buildable_area(..., buffer=1)`), themed music (`list_available_music`), tuned `operation` cycles, and 2–4 tile queues.
-- **Thrill & Coaster District:** Mix **iconic pre-built coasters** (`list_prebuilt_track_designs` + `place_prebuilt_track_design` with `auto_find_spot=true, buffer=1`) AND **custom varied coasters** (`build_coaster` with `auto_relocate=true`) — distinct ride types, layouts, colors, multi-train block sections, on-ride photos, and themed music!
-- **Water & Scenic Zone:** Log Flume, River Rapids, Splash Boats, or Boat Hire around lakes/hills (check `list_prebuilt_track_designs(category="water")` too!), connected with wide paths or a multi-station Transport Ride.
+## 2. Balanced Ride Portfolio & Zoned Park Layout (Never Clump or Spam One Type!)
+Maintain a **balanced mix across ALL attraction categories** (guests have diverse intensity preferences, and variety maximizes `suggested_guest_maximum`!):
+- **Target mix as the park grows:**
+  - **Gentle Rides (~25–30%):** Merry-Go-Round, Ferris Wheel, Spiral Slide, Mini Golf, Car Ride, Haunted House, Observation Tower (serves low-intensity/family guests).
+  - **Thrill Rides (~20–25%):** Twist, Swinging Ship, Top Spin, Enterprise, Go-Karts, Launched Freefall, Motion Simulator, 3D Cinema.
+  - **Roller Coasters (~25–30%):** **Prefer designing your own unique custom coasters** (`build_coaster` tailored to your terrain & zone — use pre-built `.TD6` designs only occasionally!) across distinct coaster types (Family/Junior, Wooden, Looping/Corkscrew, Wild Mouse, Mine Train, Hyper/Twister). Never build two identical ride types back-to-back!
+  - **Water & Transport Rides (~15–20%):** Log Flume, River Rapids, Splash Boats, Boat Hire, Miniature Railway / Monorail / Chairlift.
+  - **Facilities & Stalls:** Info Kiosk near entrance + evenly spaced Food, Drink, Toilets, First Aid, ATM across zones.
+- Before building a new attraction, check `list_rides()` and pick from whichever category is currently under-represented!
 
-Always create **looping path networks** so guests circulate smoothly without getting lost. If `get_guest_summary` reports `lost_guests > 0`, connect dead-end paths into loops and place `place_banner(..., no_entry=true)` on long ride exits.
+Lay out a real theme park with **closed looping paths (ZERO dead ends and ZERO 2×2 double-wide paths!)** and **clean breathing room (`buffer=1`) between attractions** so nothing is ever built in the way of another ride or main walkway:
+- **Main Street Plaza (near park entrance):** Information Kiosk (sell maps & umbrellas — essential when it rains!), 1–2 food/drink stalls, Toilets, First Aid, benches, litter bins, lamps, flowers, and a focal fountain (`decorate_ride(style="plaza")`).
+- **Family & Gentle Garden Zone:** Gentle rides spaced out with gardens (`find_buildable_area(..., buffer=1)`), themed music (`list_available_music`), tuned `operation` cycles, and throughput-sized queues.
+- **Thrill & Coaster District:** Custom terrain-hugging coasters (`build_coaster` with `auto_relocate=true`) + Thrill rides + occasional signature pre-built design (`place_prebuilt_track_design`), with distinct colors, multi-train block sections, on-ride photos, and themed music!
+- **Water & Scenic Zone:** Log Flume, River Rapids, Splash Boats, or Boat Hire around existing lakes/hills, connected with looping paths or a multi-station Transport Ride.
+
+Always create **closed looping path networks — dead ends are bad for ANY normal footpath** because guests wander into them, turn around, and get lost. If `audit_park_hygiene()` flags `dead_end_stubs`, either loop them into another walkway with `connect_footpath` or remove unused stubs (`cleanup_stranded_paths(remove_dead_end_stubs=true)`). Place `place_banner(..., no_entry=true)` on ride exits `>= 3` tiles long.
 
 ## 3. Financial Strategy
 - **Pay-per-ride parks (`free_park_entry: true`):** Keep park entrance free and charge strong per-ride tickets (`set_ride_price`) proportional to Excitement (roughly `excitement * 0.8` to `excitement * 1.1` in currency units; e.g., Excitement `6.50` -> `$5.50`–`$6.50` = `55`–`65` tenths, reducing slightly as the ride ages). Set umbrellas to `$5.00–$10.00` (`50–100`) — guests pay eagerly in rain!

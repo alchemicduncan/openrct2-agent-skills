@@ -11,18 +11,17 @@ description: >-
 
 Never build boring plain flat ovals! Every roller coaster in the park should have a distinct personality, layout, elevation profile, color scheme, and special track elements matching its ride type.
 
-## 1. Choose Between Iconic Pre-Built Designs OR Custom Coasters!
-You have **TWO great ways** to build thrilling, zero-collision coasters and tracked rides:
-### Option A: Iconic Pre-Built RCT1/RCT2 Track Designs (`list_prebuilt_track_designs` + `place_prebuilt_track_design`) — RECOMMENDED FOR FLAGSHIP RIDES!
-1. Call `list_prebuilt_track_designs(category="rollercoaster", max_intensity=850, affordable_only=true)` (or check `estimated_cost`, `affordable_now`, `affordable_with_loan` against your cash + loan headroom before picking a massive design!).
-2. Pick a researched, affordable design (`design_id`, e.g. a classic wooden coaster, looping coaster, mine train, log flume, or go-kart track!) with high `excitement` (`550–800`), safe `intensity` (`< 850`), and a footprint that fits your park! Leave `$500+` reserve for paths & scenery!
-3. Place it in ONE call with **`place_prebuilt_track_design(design_id=..., near_tile_x=..., near_tile_y=..., auto_find_spot=true, buffer=1, price=..., photo_price=30, music_enabled=true, music_type=...)`**:
-   - Automatically searches owned park land across positions & all 4 rotations (`direction 0..3`) to find a **zero-collision spot with buffer clearance** (never builds in the way of existing rides/paths!).
-   - Automatically elevates over terrain, places authentic multi-train setups, track/vehicle colors, departure rules, and auto-connects the exit path + sized queue line with Queue TVs!
+## 1. Prefer Custom Coasters Built for Your Park (Pre-Builts Secondary!)
+**PREFERRED — Option A: Design Your Own Custom Coaster (`build_coaster`)**
+Whenever possible, **design your own unique coaster** tailored to the park's existing hills, lakes, budget, and themed area (using `pieces` + `auto_close: true`, or varied archetypes — NEVER repeat the same coaster type or preset back-to-back!):
+1. Check `list_rides()` first to ensure you're **balancing ride types** (don't build 4 coasters when the park still lacks Gentle, Thrill, Water, or Transport rides!) and picking a coaster type you haven't built yet.
+2. Call `list_available_rides(coasters_only=true)` to inspect all researched coasters and their `special_elements`, `max_height`, `min_drop_height`, `min_num_drops`, `supported_modes`, and `operating_range`.
+3. Call `get_ride_track_parts(ride_type=...)` on your chosen coaster to see EVERY supported OpenRCT2 track piece (out of all 350 `TrackElemType`s) and `recommended_macros`.
 
-### Option B: Custom & Archetype Coasters (`build_coaster`)
-1. Call `list_available_rides(coasters_only=true)` to inspect all researched coasters and their `special_elements`, `max_height`, `min_drop_height`, `min_num_drops`, `supported_modes`, and `operating_range`.
-2. Call `get_ride_track_parts(ride_type=...)` on your chosen coaster to see EVERY supported OpenRCT2 track piece (out of all 350 `TrackElemType`s) and `recommended_macros`.
+**SECONDARY — Option B: Occasional Pre-Built `.TD6` Designs (`list_prebuilt_track_designs` + `place_prebuilt_track_design`)**
+Use pre-built `.TD6` designs selectively (e.g. for an occasional classic flagship ride, compact specialty tracked ride, or a tight scenario-deadline sprint — not as a crutch for every coaster!):
+1. Call `list_prebuilt_track_designs(category="rollercoaster", max_intensity=850, affordable_only=true)` (checking `estimated_cost`, `affordable_now`, `affordable_with_loan` and keeping `$500+` reserve!).
+2. Place via `place_prebuilt_track_design(design_id=..., near_tile_x=..., near_tile_y=..., auto_find_spot=true, buffer=1, price=..., photo_price=30, music_enabled=true, music_type=...)`.
 
 ## 2. Zero-Collision Placement & Buffer Space (NEVER Build In The Way!)
 - Always leave breathing room around existing rides & walkways: use `find_buildable_area(width=14, height=10, buffer=1, near_tile_x=..., near_tile_y=...)` (max 20×20; `buffer=1` is default for rides >=2×2).
