@@ -35,8 +35,9 @@ Each tile `(tile_x, tile_y)` has 4 perimeter edges (`edge: 0..3`):
 - Frame the back and sides of the station tiles with themed `place_wall` pieces at the station's `z` (and stack a second wall tier at `z + 16` or `z + 32` for tall facades!).
 - Never place solid walls across the entrance/exit booth doorway edge (`path_tile`) or across the track entry/exit ends unless using an open doorway/arch wall piece!
 
-### B. Queue & Ride Perimeter Fencing
-- Place low wooden fences, iron railings, or hedges (`place_wall`) along the outer boundary of a flat ride or garden zone to give crisp visual edges between pathways and landscaping.
+### B. Queue, Ride Perimeter & Terrain-Transition Fencing / Walls
+- Place low wooden fences, iron railings, stone walls, or hedges (`place_wall`) along the outer boundary of a flat ride, garden courtyard, or themed plaza.
+- **Connect abrupt landscape/biome transitions with architecture:** Whenever you repaint ground surfaces sharply (e.g., a manicured grass garden or checkerboard plaza inside a desert, a castle courtyard, or a raised terrace), enclose the crisp perimeter with matching walls/hedges/fences and leave clean doorway openings where footpaths cross (framed with pillars or a themed archway/banner) so the two zones connect naturally instead of looking like an unframed painted square.
 
 ### C. Themed Zone Entrance Archway
 - At the walkway entering each major park zone (e.g., "Pirate Cove", "Timber Ridge", "Cosmic Plaza"):

@@ -33,10 +33,13 @@ Before placing rides or bulldozing terrain, survey the scenario's natural featur
   5. **1 matching station style** (`list_available_paths().entrance_styles`) + **1 matching ride music style** (`list_available_music()`).
   6. **1–2 focal landmarks or themed structures** (fountain, statue, archway, or large themed centerpiece).
 
-## 3. Sightlines, Focal Landmarks & Clean Transitions
+## 3. Sightlines, Focal Landmarks & Clean Landscape Transitions
 - **Anchor every themed area with a visual landmark:** Place a flagship coaster lift hill, Ferris Wheel, Observation Tower, fountain courtyard, or themed archway at the end of a walkway so guests (and players watching!) have a clear visual focal point.
-- **Separate adjacent themed areas gracefully:** Use a 2–3 tile buffer of neutral trees, a gentle terrain berm, a water crossing, or a themed entrance archway/banner between contrasting areas (e.g., transitioning from Garden Plaza into Sci-Fi or Timberland) so themes never awkwardly collide.
-- **Shape terrain intentionally:** Use `raise_land` / `lower_land` / `smooth_land` / `flatten_land` subtly to create hillside terraces or clean ramp corridors for `connect_footpath`, rather than leaving ugly raw vertical cliffs or floating stilt paths everywhere.
+- **Shape & repaint the landscape for theming — NEVER leave abrupt, unframed patches:**
+  - You SHOULD reshape terrain (`raise_land`, `lower_land`, `smooth_land`, `raise_water`) and repaint ground surfaces (`paint_surface`) to create rich themed areas (e.g., an oasis garden around water in a desert, a rocky canyon, a snow terrace, or a cobblestone courtyard).
+  - **Option A — Soft Organic Transitions (natural biomes):** Never paint a harsh green grass rectangle on bare desert sand! Feather biome transitions using an intermediate ground texture (`Sand` → `Sand Brown`/`Dirt` → `Grass`, or `Grass` → `Dirt` → `Rock`), irregular/organic shapes, `smooth_land` slopes, and clusters of rocks/shrubs/trees straddling the seam.
+  - **Option B — Architectural Framed Transitions (deliberate crisp boundaries):** Whenever a sharp surface or elevation change IS intentional (e.g., a manicured garden courtyard inside a desert, a cobblestone Medieval/Classical plaza, a Sci-Fi deck, or a sunken terrace), **frame the exact border** with matching **walls, hedges, fences, retaining cliffs, or themed entry archways/banners** (`place_wall`, `place_large_scenery`, `place_banner`) so the crisp boundary connects the two areas cleanly and reads as deliberate architecture!
+- **Separate adjacent themed areas gracefully:** Use a 2–3 tile buffer of blended foliage, a terrain berm, a water crossing/bridge, or a walled gateway/banner between contrasting areas (e.g., transitioning from Garden Plaza into Sci-Fi or Desert Frontier) so themes never awkwardly collide.
 
 ## 4. Zero-Clutter Curated Park Discipline
 A beautiful themed area is defined as much by what you **remove** as what you add:

@@ -32,12 +32,15 @@ Water dramatically boosts scenery aesthetics and unlocks **Boat Hire**, **Log Fl
    - Rock or wood cliff `edge_style` around steep embankments.
 5. Frame the shoreline with trees, bushes, flowers, and a lakeside walkway (`decorate_ride(x1, y1, x2, y2, style="garden")`).
 
-## 3. Cohesive Zone Surface & Cliff Painting
-Use `list_available_surfaces()` + `paint_surface(x1, y1, x2, y2, surface_style=..., edge_style=...)` to visually distinguish park zones (it's cheap and makes the whole park look handcrafted!):
-- **Main Street / Plaza:** Checkerboard, grid, or manicured grass.
-- **Desert / Western / Egyptian Zone:** Sand / red sand + red rock cliff edges.
-- **Alpine / Mountain / Mine Zone:** Rock / dirt + grey rock edges.
+## 3. Cohesive Zone Surface Painting & Non-Abrupt Transitions
+Use `list_available_surfaces()` + `paint_surface(x1, y1, x2, y2, surface_style=..., edge_style=...)` to reshape and visually distinguish themed zones — **always handle the boundary intentionally**:
+- **Main Street / Plaza:** Checkerboard, grid, cobblestone, or manicured grass.
+- **Desert / Western / Egyptian Zone:** Sand / red sand / brown sand + red rock or sandstone cliff edges.
+- **Alpine / Mountain / Mine Zone:** Rock / dirt / snow + grey rock edges.
 - **Woodland / Forest Zone:** Grass / dark grass + wood/rock edges.
+- **NO Abrupt Unframed Patches (e.g. a raw green rectangle slapped onto desert sand!):**
+  - **For natural/organic transitions:** Blend across 1–2 intermediate tiles (`Sand` → `Sand Brown`/`Dirt` → `Grass` around an oasis; `Grass` → `Dirt` → `Rock` around a mountain), break up straight rectangular edges into organic outlines, use `smooth_land` to soften elevation steps, and place rocks/shrubs/trees along the seam.
+  - **For crisp intentional transitions (plazas, gardens, terraces, castle/sci-fi pads):** Connect and frame the exact edge with matching **walls, hedges, fences, retaining cliffs (`edge_style`), or themed entrance archways** (`place_wall`, `place_banner`, `place_large_scenery`) so guests walk through a clear threshold between areas!
 
 ## 4. Terrain-Hugging Coasters & Hillsides
 - Building a coaster station at the top of a natural hill lets the lift hill stay short while the first drop plunges down the hillside — huge Excitement boost for lower cost!
