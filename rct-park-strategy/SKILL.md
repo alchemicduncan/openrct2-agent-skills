@@ -9,9 +9,9 @@ description: >-
 
 # OpenRCT2 Park Strategy & Management
 
-## 1. Initial Park Survey
+## 1. Initial Park Survey & Park Rating Priority
 On your first turn in a park, gather the baseline state:
-1. `get_park_summary` — check `objective`, `cash`, `bank_loan`, `free_park_entry`, `no_money`, `park_rating`, `guests`, and `date`.
+1. `get_park_summary` & `get_objective_progress` — check `objective`, `park_rating` (**always keep `800–999`!** If `< 750`, pause new builds and fix rating causes FIRST!), `cash`, `bank_loan`, `free_park_entry`, `no_money`, `guests`, and `date`.
 2. `get_map_overview` — inspect `park_entrances` and `owned_bounds`.
 3. `list_rides`, `list_available_rides`, `list_scenery_groups`, and `list_staff`.
 

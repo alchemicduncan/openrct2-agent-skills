@@ -34,13 +34,14 @@ Always check `get_park_summary().objective`, `date`, `cash`, `bank_loan`, `max_b
 ### E. No-Money / Sandbox Scenarios (`no_money: true`)
 - Ignore loans/prices — focus 100% on extraordinary park design: multi-zone theming, custom landmark coasters, scenic lakes, multi-station transport railways, and `900+` park rating!
 
-## 2. Park Rating Rescue (0–999 Scale)
-If `park_rating` drops below `700` (or dangerously near `600`, which triggers a park-closure warning!), check these exact RCT2 penalty drivers immediately:
-1. **Lost guests (`lost_guests > 0`):** Huge rating penalty — connect dead-ends into loops & add Do Not Enter banners on exits (`rct-path-engineering`).
-2. **Litter & vomit (`litter_count > 15`):** Add litter bins every 2–3 path tiles + hire Handymen with mowing OFF (`orders = 7`).
-3. **Crowded paths / unhappy guests:** Spread attractions out across a loop, add benches & entertainers, ensure food/drink/toilets are nearby.
-4. **Crashed or broken rides:** Fix/renew immediately and assign mechanics to ride exits.
-5. **Queue frustration ("queuing for ages"):** Add Queue TVs, increase train/vehicle count, or shorten overlong queues.
+## 2. Keeping Park Rating High (800–999 Target) & Emergency Rescue
+**ALWAYS keep `park_rating` in the `800–999` range!** High Park Rating dramatically boosts guest spawn rate, earns positive Park Awards (`+25` to `+50` bonus rating each), and protects against scenario failure.
+- **Hard Rule:** Whenever `park_rating < 750` (or `park_rating_health` is `"warning"` / `"critical"`), **PAUSE new ride construction** for that turn and immediately rescue Park Rating using OpenRCT2's exact rating drivers:
+  1. **Lost or trapped guests (`lost_guests > 0` or `trapping_banners`):** #1 fastest rating killer! Run `audit_park_hygiene()` + `cleanup_stranded_paths(remove_dead_end_stubs=true)`, remove trapping `Do Not Enter` banners, break up 2×2 double-wide paths, and close dead-end loops (`rct-path-engineering`).
+  2. **Litter & vomit (`litter_count > 10`):** Place litter bins every 2–3 path tiles + hire Handymen with `orders = 7` (mowing OFF!) patrolling busy zones and intense ride exits.
+  3. **Unhappy / hungry / thirsty / wet / sick guests (`averages.happiness < 160`):** Check `get_guest_summary().top_thoughts` — add food, drink, Toilets, First Aid, Info Kiosk (umbrellas in rain!), benches, and 1–2 Entertainers on busy plazas.
+  4. **Broken, crashed, or extreme rides:** Assign Mechanics patrolling ride exits, set `inspectionInterval = 1` on coasters, fix/renew old rides (`demolish_ride(renew=true)`), and demolish any extreme-intensity (`>= 10.00`) or stalled coaster.
+  5. **Vandalized paths & long queues (`queue_time > 6 min`):** Hire Security Guards on busy walkways, replace broken benches/bins/lamps, add Queue TVs, increase train/vehicle counts, or trim oversized queues on low-throughput rides.
 
 ## 3. Build Budgeting, Cash Reserves & Loans (NEVER Go Broke Mid-Build!)
 - **Always check cash & loan headroom BEFORE building:** Read `cash`, `bank_loan`, and `max_bank_loan` (`loan_headroom = max_bank_loan - bank_loan`). Remember all money values are in **tenths** (`10000` = `$1,000.00`).
