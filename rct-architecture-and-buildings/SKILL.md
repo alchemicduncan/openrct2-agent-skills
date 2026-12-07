@@ -9,9 +9,22 @@ description: >-
 
 # OpenRCT2 Custom Architecture & Buildings
 
-Combining walls (`place_wall`), large scenery (`place_large_scenery`), small scenery roofs/pillars (`place_small_scenery`), banners (`place_banner`), and matching station entrance styles turns a functional park into a showcase theme park.
+Real showcase theme parks don't just place bare rides and trees — they have **custom coaster station houses, food-court pavilions, themed zone entrance gateways, landmark buildings (temples/castles/lodges/towers), and walled courtyards**.
 
-## 1. Discovering Architectural Pieces
+## 1. Fast 1-Call Architectural Builders (PREFERRED!)
+Instead of spending 30+ individual `place_wall` calls per building, use the two high-level architectural tools (they auto-select biome/theme-matched walls and roofs, keep all track tunnels and footpath doorways cleanly open, and respect cash reserves!):
+
+1. **`build_station_building(ride_id=..., scenery_group=..., height_tiers=2)`**
+   - Automatically builds a multi-tier custom architectural station house + flush roof canopy around any coaster, water ride, or transport ride station (`unhoused_stations` in `audit_park_hygiene`).
+   - Automatically skips ground-level entrance/exit booth doorways and track entry/exit tunnels so trains and guests never clip!
+2. **`build_themed_structure(kind=..., ...)`**
+   - **`kind="landmark_building"` (`x1, y1, x2, y2`, `height_tiers=2..3`)**: Constructs a standalone themed centerpiece building (e.g. desert sandstone temple/watchtower, medieval stone keep, timber lodge, or plaza pavilion) on clear owned tiles (`2×2` to `5×5`), leaving a clean front doorway facing the nearest footpath + full roof + focal accent!
+   - **`kind="pavilion"` (`x1, y1, x2, y2`)**: Builds a walled + roofed food-court pavilion over a cluster of stalls or a plaza, automatically keeping footpath edges and stall counter faces open!
+   - **`kind="gateway"` (`tile_x, tile_y`, `text="OASIS PLAZA"`)**: Places a named overhead zone entrance banner spanning a footpath flanked by twin 2-tier walled & roofed gatehouse pillars!
+   - **`kind="courtyard_enclosure"` (`x1, y1, x2, y2`)**: Frames a plaza, garden courtyard, or intentional biome/terrain transition border with matching perimeter walls/hedges/fences, automatically leaving open doorways everywhere footpaths cross!
+
+## 2. Fine-Grained Discovering & Custom Detailing
+When adding custom towers, facades, or large scenery pieces manually:
 1. Call `list_scenery_groups()` to pick a cohesive architectural pack (e.g., Medieval, Classical/Roman, Egyptian, Pirate, Mine, Jungle, Sci-Fi, Abstract, Wonderland).
 2. Query matching building pieces:
    - Walls & fences: `list_available_scenery(object_type="wall", scenery_group=...)`
@@ -19,7 +32,7 @@ Combining walls (`place_wall`), large scenery (`place_large_scenery`), small sce
    - Roofs, pillars, lamps, crates, signs: `list_available_scenery(object_type="small_scenery", scenery_group=...)`
    - Overhead footpath signs: `list_available_scenery(object_type="banner")`
 
-## 2. Wall Edge Geometry (`place_wall`)
+## 3. Wall Edge Geometry (`place_wall`)
 Each tile `(tile_x, tile_y)` has 4 perimeter edges (`edge: 0..3`):
 - `edge = 0` — NE edge (`-X` side)
 - `edge = 1` — SE edge (`+Y` side)
