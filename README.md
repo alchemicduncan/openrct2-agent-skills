@@ -1,9 +1,10 @@
 # OpenRCT2 Agent Skills
 
-12 modular, domain-focused Agent Skills (`SKILL.md`) teaching autonomous AI agents how to design, build, theme, operate, and manage world-class RollerCoaster Tycoon 2 parks via [OpenRCT2 Agent Bridge](https://github.com/alchemicduncan/openrct2-agent-bridge).
+13 modular, domain-focused Agent Skills (`SKILL.md`) teaching autonomous AI agents how to win scenarios and design, build, theme, operate, and manage world-class RollerCoaster Tycoon 2 parks via [OpenRCT2 Agent Bridge](https://github.com/alchemicduncan/openrct2-agent-bridge).
 
 ## Included Skills
-1. **`rct-park-strategy`** — Zoned park layout, buffer spacing, cash reserves, attraction mix, and overall progression.
+1. **`rct-scenario-objectives`** — Actively tracking and winning every OpenRCT2 scenario objective (`get_objective_progress`), deadline urgency pacing, soft guest cap math, and marketing/value/coaster sprint playbooks.
+2. **`rct-park-strategy`** — Zoned park layout, buffer spacing, cash reserves, attraction mix, and overall progression.
 2. **`rct-themed-lands`** — Creating cohesive themed areas that leverage existing terrain, lakes, and hills, with strict biome-consistent object palettes (preventing clashes like cacti in pine forests) and zero clutter.
 3. **`rct-coaster-designer`** — Placing iconic pre-built `.TD6` track designs or building custom 3D auto-closing multi-train coasters with special track elements and on-ride photos.
 4. **`rct-specialty-rides`** — Blueprints for Mini Golf, Go-Karts, Water Rides (Log Flume, River Rapids, Splash Boats, Boat Hire), Multi-Station Transport Rides, Towers, and Hedge Mazes.
