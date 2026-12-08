@@ -12,7 +12,7 @@ description: >-
 ## 1. Initial Park Survey & Park Rating Priority
 On your first turn in a park, gather the baseline state:
 1. `get_park_summary` & `get_objective_progress` — check `objective`, `park_rating` (**always keep `800–999`!** If `< 750`, pause new builds and fix rating causes FIRST!), `cash`, `bank_loan`, `free_park_entry`, `no_money`, `guests`, and `date`.
-2. `get_map_overview` — inspect `park_entrances` and `owned_bounds`.
+2. `get_map_overview` — inspect `park_entrances`, `owned_bounds`, `land_for_sale` (`land_price` + `adjacent_sample_rect`), and `construction_rights_for_sale` (`construction_rights_price` + `adjacent_sample_rect`).
 3. `list_rides`, `list_available_rides`, `list_scenery_groups`, and `list_staff`.
 
 ## 2. Balanced Ride Portfolio & Zoned Park Layout (Never Clump or Spam One Type!)
@@ -26,8 +26,9 @@ Maintain a **balanced mix across ALL attraction categories** (guests have divers
 - Before building a new attraction, check `list_rides()` and pick from whichever category is currently under-represented!
 
 Lay out a real theme park with **closed looping paths (ZERO dead ends and ZERO 2×2 double-wide paths!)** and **clean breathing room (`buffer=1`) between attractions** so nothing is ever built in the way of another ride or main walkway:
-- **Main Street Plaza (near park entrance):** Information Kiosk (sell maps & umbrellas — essential when it rains!), 1–2 food/drink stalls, Toilets, First Aid, benches, litter bins, lamps, flowers, and a focal fountain (`decorate_ride(style="plaza")`).
-- **Family & Gentle Garden Zone:** Gentle rides spaced out with gardens (`find_buildable_area(..., buffer=1)`), themed music (`list_available_music`), tuned `operation` cycles, and throughput-sized queues.
+- **Main Street Plaza & Food Courts (near park entrance and expansion hubs):** Use `build_food_court()` to create ringed 5×5 themed food courts (Food + Drink + Restroom + Info/Souvenir stalls + centerpiece fountain + pavilion roofs + benches/bins/lamps) rather than scattering lone stalls!
+- **Family & Formal Garden Plazas:** Use `build_garden_plaza(size=5|7)` to anchor park zones with hedged botanical/oasis gardens, benches, lamps, and fountains alongside gentle rides spaced with `buffer=1`, themed music (`list_available_music`), tuned `operation` cycles, and throughput-sized queues.
+- **Buying Land & Construction Rights to Expand:** Whenever owned buildable space gets tight (or in compact maps like *Dinky Park*, *Katie's World*, *Bumbly Beach*, or *Dynamite Dunes*' outer dunes), check `get_map_overview()` for `land_for_sale` (`$` in `get_map_region` ASCII maps) and `construction_rights_for_sale` (`C` in ASCII maps). Call `buy_land(x1, y1, x2, y2)` using `adjacent_sample_rect` (keeping a `$500+` operating cash reserve!) to unlock new flat expansion pads, or `buy_construction_rights(x1, y1, x2, y2)` to bridge paths/coasters over roads or water!
 - **Thrill & Coaster District:** Custom terrain-hugging coasters (`build_coaster` with `auto_relocate=true`) + Thrill rides + occasional signature pre-built design (`place_prebuilt_track_design`), with distinct colors, multi-train block sections, on-ride photos, and themed music!
 - **Water & Scenic Zone:** Log Flume, River Rapids, Splash Boats, or Boat Hire around existing lakes/hills, connected with looping paths or a multi-station Transport Ride.
 

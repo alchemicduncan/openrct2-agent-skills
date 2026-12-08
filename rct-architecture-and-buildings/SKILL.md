@@ -11,13 +11,17 @@ description: >-
 
 Real showcase theme parks don't just place bare rides and trees — they have **custom coaster station houses, food-court pavilions, themed zone entrance gateways, landmark buildings (temples/castles/lodges/towers), and walled courtyards**.
 
-## 1. Fast 1-Call Architectural Builders (PREFERRED!)
-Instead of spending 30+ individual `place_wall` calls per building, use the two high-level architectural tools (they auto-select biome/theme-matched walls and roofs, keep all track tunnels and footpath doorways cleanly open, and respect cash reserves!):
+## 1. Fast 1-Call Architectural & Plaza Builders (PREFERRED!)
+Instead of spending 30+ individual `place_wall` / `place_small_scenery` calls per structure, use the four high-level architectural tools (they auto-select biome/theme-matched walls, roofs, and flora, keep all track tunnels and footpath doorways cleanly open, avoid double-wide 2×2 paths, and respect cash reserves!):
 
 1. **`build_station_building(ride_id=..., scenery_group=..., height_tiers=2)`**
    - Automatically builds a multi-tier custom architectural station house + flush roof canopy around any coaster, water ride, or transport ride station (`unhoused_stations` in `audit_park_hygiene`).
    - Automatically skips ground-level entrance/exit booth doorways and track entry/exit tunnels so trains and guests never clip!
-2. **`build_themed_structure(kind=..., ...)`**
+2. **`build_food_court(tile_x?, tile_y?, scenery_group?, add_roofs=true)`**
+   - Constructs a complete themed **5×5 Food Court** in ONE call: hollow 3×3 single-tile walkway ring auto-connected to the main park network, centerpiece fountain/statue, up to 3–4 complementary researched stalls (Food, Drink, Restroom, Info/Souvenir) facing inward with pavilion walls & roof awnings, alternating benches/bins/lamps, and biome-matched corner trees & fencing! Omit `tile_x`/`tile_y` to auto-find the best flat spot near paths.
+3. **`build_garden_plaza(tile_x?, tile_y?, size=5|7, scenery_group?)`**
+   - Constructs a complete **Formal Garden or Oasis Plaza** (`5×5` or `7×7`) in ONE call: single-tile hollow loop walkway auto-connected to the main park network, framed hedge/fence/wall perimeter with clean open path doorway (zero abrupt unframed terrain patches!), centerpiece fountain/statue, symmetrical flower beds & biome-matched corner trees, plus benches, bins, and lamps for tired guests & Most Beautiful Park awards!
+4. **`build_themed_structure(kind=..., ...)`**
    - **`kind="landmark_building"` (`x1, y1, x2, y2`, `height_tiers=2..3`)**: Constructs a standalone themed centerpiece building (e.g. desert sandstone temple/watchtower, medieval stone keep, timber lodge, or plaza pavilion) on clear owned tiles (`2×2` to `5×5`), leaving a clean front doorway facing the nearest footpath + full roof + focal accent!
    - **`kind="pavilion"` (`x1, y1, x2, y2`)**: Builds a walled + roofed food-court pavilion over a cluster of stalls or a plaza, automatically keeping footpath edges and stall counter faces open!
    - **`kind="gateway"` (`tile_x, tile_y`, `text="OASIS PLAZA"`)**: Places a named overhead zone entrance banner spanning a footpath flanked by twin 2-tier walled & roofed gatehouse pillars!
