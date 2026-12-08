@@ -69,6 +69,11 @@ Each tile `(tile_x, tile_y)` has 4 perimeter edges (`edge: 0..3`):
 ### D. Stall Facades & Food-Court Pavilions
 - Group 2–3 complementary stalls (e.g., Burger Bar + Drink Stall + Restrooms) facing a shared **single-tile ringed courtyard** (never a 2×2 double-wide path blob!), frame the backs of the stalls with matching walls and trees, and place a centerpiece fountain + benches + litter bins in the courtyard so it reads as a deliberate food court rather than lonely boxes.
 
-## 4. Budgeting & Zero Half-Built Leftovers
+## 4. Zero-Floating Architecture, Budgeting & Clean Finishes
+- **NOTHING EVER FLOATS IN MIDAIR (MANDATORY):**
+  - Every building wall MUST start grounded on terrain/water level (even for elevated coaster/monorail stations — stack continuous foundation walls from ground up to the roofline!).
+  - Every roof tile MUST rest directly flush on top of real supporting perimeter walls/columns at the exact wall top `z` (NEVER place a roof sheet without supporting walls underneath, and NEVER leave an air gap between walls and roofs!).
+  - Every rooftop prop/finial MUST sit directly on the roof's `clearanceZ` (never elevated into midair), and portal/doorway header walls MUST attach to solid vertical walls on the building facade.
+  - Prefer the 5 built-in builders (`build_station_building`, `build_ride_building`, `build_food_court`, `build_garden_plaza`, `build_themed_structure`) because they automatically enforce ground-to-roof wall continuity and flush roof attachment!
 - Build custom architecture **after** core cash-generating rides are open and profitable; keep decorative wall/roof spending within **10–15% of liquid cash** (preserving a `$500+` reserve).
-- If a wall, roof, or archway misaligns or gets replaced, immediately remove unused pieces (`remove_wall`, `remove_small_scenery`, `remove_large_scenery`, `remove_banner`) — never leave floating walls or unfinished facades behind!
+- If a manually placed wall, roof, prop, or archway misaligns, floats, or gets replaced, immediately remove unused pieces (`remove_wall`, `remove_small_scenery`, `remove_large_scenery`, `remove_banner`) — never leave floating roofs, disconnected walls, or half-built facades behind!

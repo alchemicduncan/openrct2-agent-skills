@@ -17,6 +17,7 @@ After completing a major roller coaster, themed plaza, or specialty ride:
 2. Check visually for:
    - Clean, connected entrance queues and exit footpaths (no awkward stubs or unlinked booths),
    - Cohesive scenery framing (flowers/shrubs near queues, trees/props framing the ride, no bare concrete wasteland),
+   - Structurally grounded architecture (every wall reaches ground/foundation, every roof rests flush on supporting walls, zero floating roofs/walls/props — remove any floating piece immediately with `remove_small_scenery` / `remove_wall`!),
    - Distinct, tasteful ride colors and station buildings (not clashing or identical),
    - Clean walkways with benches, bins, and lamps.
 3. For a full park overview check every ~10–15 turns, call `capture_view(zoom=1)` or pan across zones to spot empty pockets, clumping, or unfinished paths.
