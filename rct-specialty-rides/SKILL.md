@@ -42,14 +42,18 @@ One of the highest-profit, highest-demand rides in RCT2!
 - Set `set_ride_setting(ride_id, setting="mode", value=5)` (`RideMode::boatHire`) and `set_ride_vehicles(ride_id, num_trains=8)`.
 
 ## 4. Multi-Station Transport Rides (`Miniature Railway: 5`, `Monorail: 6`, `Chairlift: 18`)
-Transport rides move guests cleanly between distant park zones (e.g., Main Street <-> Thrill District)!
-1. Design a closed loop `pieces` containing **two (or more) `station:4` blocks** placed in different park zones (e.g., `["station:4", "flat:6", "right_turn_5", "flat:10", "right_turn_5", "flat:4", "station:4", "flat:6"]` with `auto_close: true`).
-2. `build_coaster` automatically places Station 0's entrance & exit booths.
-3. For Station 1 (and 2, 3):
-   - Call `get_valid_booth_slots(ride_id, station=1)` to get exact valid adjacent booth slots.
-   - Call `place_ride_entrance_exit(ride_id, station=1, tile_x=..., tile_y=..., is_exit=false)` and `is_exit=true`.
-   - Call `build_queue_line(ride_id, station=1, target_length=4)` and connect the exit `path_tile` to the zone's walkway with **`connect_footpath(start_tile_x=..., start_tile_y=..., connect_to_nearest_path=true)`** (handles elevated stations & height ramps automatically!).
-4. Set `set_ride_vehicles(ride_id, num_trains=2, cars_per_train=5)` (close ride first, set `cars_per_train` before `num_trains`, then reopen!), enable matching music (`list_available_music`), and tune `departure` (`rct-ride-operations`).
+Real transport rides connect **two or more distinct park zones** (e.g., Main Street <-> Back Coaster District or Waterfront) — prefer **2+ stations** over a single-station circle whenever your park spans multiple zones!
+`build_coaster` now supports **automatic multi-station setup in ONE call**: it automatically places entrance & exit booths on **every** station (`0..3`), auto-connects queues & exits via 3D A\* ramps/bridges, sets `mode=4` (`shuttle`) for open-ended point-to-point lines, and runs 1 train per station on closed loops!
+- **Option A — 2-Station Closed Loop (Miniature Railway `5` / Monorail `6`):**
+  - `build_coaster(..., pieces=["station:4", "flat:8", "right_turn_5", "flat:8", "right_turn_5", "flat:4", "station:4", "flat:4"], auto_close=true, queue_length=4)`
+  - Automatically places & connects Station 0 and Station 1 booths and assigns 2 circulating trains!
+- **Option B — 2-Station Point-to-Point Shuttle (Monorail `6` / Miniature Railway `5`):**
+  - `build_coaster(..., pieces=["station:4", "flat:14", "station:4"], allow_open_circuit=true, mode=4, queue_length=4)`
+  - Automatically configures `Shuttle Mode (4)` with booths & paths at BOTH ends — super compact for bridging across narrow corridors or lakes!
+- **Option C — 2-Station Chairlift (`18`):**
+  - `build_coaster(..., pieces=["station:3", "flat:2", "climb:2", "flat:8", "drop:2", "flat:2", "station:3"], allow_open_circuit=true, mode=8, queue_length=3)` (great for spanning hills or water!).
+- **Station Houses for ALL Stations in 1 Call:** Call `build_station_building(ride_id=...)` (omitting `station`) to build matching themed station houses on EVERY station of the transport ride at once!
+- **Note:** If a secondary station spawns in a brand-new zone with no nearby walkway yet, connect its exit & queue to your main walkway via `connect_footpath` (or expand a new loop around Station 1!) and then call `set_ride_status(ride_id, "open")`.
 
 ## 5. Tower & Shuttle Rides (`Observation Tower: 14`, `Launched Freefall: 12`, `Roto-Drop: 69`)
 Tower rides go straight up vertically and do NOT close a horizontal loop:
