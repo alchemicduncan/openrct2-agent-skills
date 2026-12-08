@@ -12,16 +12,21 @@ description: >-
 Real showcase theme parks don't just place bare rides and trees — they have **custom coaster station houses, food-court pavilions, themed zone entrance gateways, landmark buildings (temples/castles/lodges/towers), and walled courtyards**.
 
 ## 1. Fast 1-Call Architectural & Plaza Builders (PREFERRED!)
-Instead of spending 30+ individual `place_wall` / `place_small_scenery` calls per structure, use the four high-level architectural tools (they auto-select biome/theme-matched walls, roofs, and flora, keep all track tunnels and footpath doorways cleanly open, avoid double-wide 2×2 paths, and respect cash reserves!):
+Instead of spending 30+ individual `place_wall` / `place_small_scenery` calls per structure, use the five high-level architectural tools (they auto-select biome/theme-matched walls, roofs, animated track doors, and flora, keep all track portals and footpath doorways cleanly open, avoid double-wide 2×2 paths, and respect cash reserves!):
 
-1. **`build_station_building(ride_id=..., scenery_group=..., height_tiers=2)`**
-   - Automatically builds a multi-tier custom architectural station house + flush roof canopy around any coaster, water ride, or transport ride station (`unhoused_stations` in `audit_park_hygiene`).
-   - Automatically skips ground-level entrance/exit booth doorways and track entry/exit tunnels so trains and guests never clip!
-2. **`build_food_court(tile_x?, tile_y?, scenery_group?, add_roofs=true)`**
+1. **`build_station_building(ride_id=..., enclose_booths=true, portal_headers=true, scenery_group=..., height_tiers=2)`** — *Rides STARTING INSIDE a full building!*
+   - Wraps a coaster, water ride, dark ride, or transport ride station **AND its entrance/exit booths + lobby** inside a full rectangular multi-tier architectural station depot with a uniform flush roof!
+   - Automatically leaves open track entry/exit portals and guest booth doorways at ground level with **solid header wall courses above every portal** (plus animated swinging doors on dark rides like Ghost Train / Car Ride!).
+   - Omit `station` to automatically house **ALL stations (`0..3`)** of a multi-station Miniature Railway, Monorail, or Chairlift in one call.
+2. **`build_ride_building(ride_id=..., mode="auto"|"track_passthrough"|"station_hall"|"flat_ride", ...)`** — *Buildings Rides GO THROUGH or OPERATE INSIDE!*
+   - **`mode="track_passthrough"`** (default for tracked rides): Builds a multi-tier enclosed **show building, mine shed, castle gatehouse, desert temple, or train tunnel** directly around a track section! Auto-selects the best non-overlapping mid-course section (or uses explicit `x1,y1,x2,y2`), automatically detects every track entry & exit portal, builds foundation walls *below* elevated tracks, leaves open tunnel mouths (or installs animated swinging doors on Ghost Trains/Car Rides), places solid header walls *above* portals, and caps the entire structure with a flush roof! Calling it twice on a long coaster/railway automatically creates a **second** distinct show building on another section of track!
+   - **`mode="station_hall"`**: Encloses the ride's station + entrance/exit booths + first 2–3 launch/departure track tiles inside ONE grand continuous hall so trains start indoors and burst out through a framed portal.
+   - **`mode="flat_ride"`** (default for flat rides): Wraps an entire flat ride (Carousel, Dodgems, Twister, Gravitron, Motion Simulator, etc.) + its entrance/exit booths inside an indoor ride hall with open guest doorways, header walls above them, and a full roof above ride clearance!
+3. **`build_food_court(tile_x?, tile_y?, scenery_group?, add_roofs=true)`**
    - Constructs a complete themed **5×5 Food Court** in ONE call: hollow 3×3 single-tile walkway ring auto-connected to the main park network, centerpiece fountain/statue, up to 3–4 complementary researched stalls (Food, Drink, Restroom, Info/Souvenir) facing inward with pavilion walls & roof awnings, alternating benches/bins/lamps, and biome-matched corner trees & fencing! Omit `tile_x`/`tile_y` to auto-find the best flat spot near paths.
-3. **`build_garden_plaza(tile_x?, tile_y?, size=5|7, scenery_group?)`**
+4. **`build_garden_plaza(tile_x?, tile_y?, size=5|7, scenery_group?)`**
    - Constructs a complete **Formal Garden or Oasis Plaza** (`5×5` or `7×7`) in ONE call: single-tile hollow loop walkway auto-connected to the main park network, framed hedge/fence/wall perimeter with clean open path doorway (zero abrupt unframed terrain patches!), centerpiece fountain/statue, symmetrical flower beds & biome-matched corner trees, plus benches, bins, and lamps for tired guests & Most Beautiful Park awards!
-4. **`build_themed_structure(kind=..., ...)`**
+5. **`build_themed_structure(kind=..., ...)`**
    - **`kind="landmark_building"` (`x1, y1, x2, y2`, `height_tiers=2..3`)**: Constructs a standalone themed centerpiece building (e.g. desert sandstone temple/watchtower, medieval stone keep, timber lodge, or plaza pavilion) on clear owned tiles (`2×2` to `5×5`), leaving a clean front doorway facing the nearest footpath + full roof + focal accent!
    - **`kind="pavilion"` (`x1, y1, x2, y2`)**: Builds a walled + roofed food-court pavilion over a cluster of stalls or a plaza, automatically keeping footpath edges and stall counter faces open!
    - **`kind="gateway"` (`tile_x, tile_y`, `text="OASIS PLAZA"`)**: Places a named overhead zone entrance banner spanning a footpath flanked by twin 2-tier walled & roofed gatehouse pillars!

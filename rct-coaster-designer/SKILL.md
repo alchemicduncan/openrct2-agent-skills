@@ -106,4 +106,4 @@ Base your custom coasters on **real-world coaster engineering** rather than tiny
    - **Test, verify, style, and theme:**
      1. Check `get_ride_details(ride_id=...)` once ratings calculate (`excitement`, `intensity`, `nausea`, `num_vehicles`, `has_on_ride_photo`, `has_block_brakes`, `recommended_queue_length`).
      2. Customize colors & station style (`set_ride_appearance`) and enable matching music (`list_available_music`).
-     3. Immediately theme around the coaster with `decorate_ride(ride_id=..., style="themed"|"forest"|"garden")` — nearby trees & scenery directly add up to `+0.80` Excitement!
+     3. Immediately theme around the coaster with `decorate_ride(ride_id=..., style="themed"|"forest"|"garden")`, enclose the station + booths inside a depot (`build_station_building(ride_id=...)`), and add 1–2 mid-course **pass-through show buildings / mine sheds / castle gatehouses** (`build_ride_building(ride_id=...)`) — nearby trees, enclosed stations, and buildings the track zooms through directly boost Excitement and make the coaster a centerpiece!
