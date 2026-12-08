@@ -26,10 +26,11 @@ After completing a major roller coaster, themed plaza, or specialty ride:
 Check every open ride regularly for these failure modes:
 - **Extreme Intensity (`intensity >= 1000`, i.e., `10.00+`):** Very few guests will ride a coaster with Extreme intensity (and it kills profit!). Causes: unbanked fast turns, huge drops straight into tight turns, or excessive lateral/vertical G's. Fix: demolish and redesign with banked 3/5-tile turns, gentler drop-to-turn transitions, or brakes before tight curves.
 - **Unrated / Stalled Coaster (`status == "open"` or `"testing"` with `excitement == -1` after several minutes):** The train likely stalled on a hill that was too high for its speed, or the coaster is still waiting to finish a test lap. Inspect with `get_ride_details` & `capture_view`; if stalled, lower the hill or add a `booster` / higher lift and rebuild cleanly.
-- **Zero Customers (`status == "open"`, `age >= 2`, `total_customers == 0`):**
+- **Zero Customers / Stuck Riders (`status == "open"`, `age >= 2`, `total_customers == 0`):**
   1. Check `stations[0].entrance` and `stations[0].exit` + `get_path_connections` — is the queue or exit disconnected from the main park path? Fix with `build_queue_line` / `place_footpath_line`.
-  2. Check `price` — is it too expensive for the ride's excitement or age? Lower via `set_ride_price`.
-  3. Check `intensity` / `nausea` — is it too intense or nauseating?
+  2. If `guest_count > 0` with `total_customers == 0` (e.g., Boat Hire guests circling forever unable to row back into the back of the dock, or a stalled coaster): check `audit_park_hygiene()`! For Boat Hire, ensure clear navigable water exists both in front of and behind the dock with no booths/low paths damming the lake (or close into a guided track loop).
+  3. Check `price` — is it too expensive for the ride's excitement or age? Lower via `set_ride_price`.
+  4. Check `intensity` / `nausea` — is it too intense or nauseating?
 - **High Downtime / Frequent Breakdowns (`downtime > 10` or `reliability < 60`):**
   - Set `inspectionInterval = 1` (10 min), assign a mechanic patrol covering the ride's exit, or renew very old rides (`demolish_ride(ride_id, renew=true)`).
 

@@ -37,9 +37,12 @@ One of the highest-profit, highest-demand rides in RCT2!
 - Wide scenic channel (`station:4`, `lift:3`, `rapids`, `waterfall`, `whirlpool`, `drop:2`, `left_turn_3`, `right_turn_3`, `auto_close: true`, `queue_length: 5`).
 
 ### Boat Hire (`ride_type: 8`)
-- Needs water! Use `lower_land` + `raise_water` to form a scenic lake (or use an existing lake).
-- Build a dock right at water level (`z = water_height`) with `build_coaster(..., pieces=["station:2"], allow_open_circuit=true, queue_length=3)`.
-- Set `set_ride_setting(ride_id, setting="mode", value=5)` (`RideMode::boatHire`) and `set_ride_vehicles(ride_id, num_trains=8)`.
+- Needs a scenic lake! Use `lower_land` + `raise_water` to form at least a **5×5** lake (or use an existing lake).
+- **CRITICAL RETURN-LOOP RULE (Never trap boats on the lake!):**
+  - Boats depart forward out of `EndStation` and can **ONLY re-enter the dock from BEHIND `BeginStation`**!
+  - **Option A — Open-Lake Boat Hire:** Place the `station:2` dock at water level (`z = water_height`) along **one straight shoreline edge**, leaving **at least 1–2 tiles of unobstructed open water BOTH in front of `EndStation` AND behind `BeginStation`**, connected around the open lake side! `build_coaster` automatically places BOTH entrance & exit booths on the dry shoreline side, raises any footpath bridges over water to `z >= water_height + 16` so boats pass underneath, and verifies the full navigable water return loop before allowing the ride to open!
+  - **Option B — Guided Track Boat Hire (zero lost-boat risk):** Close the Boat Hire into a scenic track loop over the lake (`pieces: ["station:2", "flat:2", "right_turn_3", "flat:2", "right_turn_3", ...]`, `auto_close: true`) — boats follow the guided channel smoothly around fountains/islands and always return cleanly!
+- Set `set_ride_vehicles(ride_id, num_trains=8)` (or let `build_coaster` auto-set 8 boats and `mode=5`!).
 
 ## 4. Multi-Station Transport Rides (`Miniature Railway: 5`, `Monorail: 6`, `Chairlift: 18`)
 Real transport rides connect **two or more distinct park zones** (e.g., Main Street <-> Back Coaster District or Waterfront) — prefer **2+ stations** over a single-station circle whenever your park spans multiple zones!
